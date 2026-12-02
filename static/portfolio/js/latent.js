@@ -142,6 +142,17 @@ function init(categories) {
     return el;
   });
 
+  // ---- areas labels must not cover (the name, the statement, the meta row)
+  let avoid = [];
+  function measureAvoid() {
+    const base = canvas.getBoundingClientRect();
+    avoid = [...document.querySelectorAll(".hero__name .hero__line, .hero__statement, .hero__meta, .hero__kicker")].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { l: r.left - base.left - 24, r: r.right - base.left + 24, t: r.top - base.top - 28, b: r.bottom - base.top + 12 };
+    });
+  }
+  const blocked = (x, y) => avoid.some((a) => x > a.l - 150 && x < a.r && y > a.t && y < a.b);
+
   // ---- sizing
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -151,8 +162,10 @@ function init(categories) {
     group.position.x = w < 760 ? 0 : 1.6;
     group.position.y = w < 760 ? 1.6 : 0.4;
     camera.updateProjectionMatrix();
+    measureAvoid();
   }
   resize();
+  document.fonts?.ready.then(measureAvoid);
   addEventListener("resize", resize);
 
   // ---- input
@@ -193,7 +206,7 @@ function init(categories) {
     labels.forEach((el, i) => {
       v.copy(clusters[i].center).applyMatrix4(group.matrixWorld).project(camera);
       const x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h;
-      const inFront = v.z < 1 && x > 40 && x < w - 160 && y > 90 && y < h * 0.62;
+      const inFront = v.z < 1 && x > 40 && x < w - 160 && y > 90 && y < h - 40 && !blocked(x, y);
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       el.style.opacity = inFront ? String(Math.max(0, 0.9 - scrollP * 2.5)) : "0";
     });

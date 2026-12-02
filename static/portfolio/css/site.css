@@ -21,7 +21,7 @@
   --f-body: "Geist", system-ui, -apple-system, sans-serif;
   --f-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --fs-hero: clamp(4.25rem, 16.8vw, 17.5rem);
+  --fs-hero: clamp(3.2rem, 15.2vw, 16rem);
   --fs-h1: clamp(3.25rem, 9vw, 8.5rem);
   --fs-h2: clamp(2.4rem, 5.4vw, 5rem);
   --fs-h3: clamp(1.9rem, 3.4vw, 3.1rem);
@@ -158,7 +158,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .menu nav { display: flex; flex-direction: column; }
 .menu nav a {
   font-family: var(--f-display); font-size: clamp(3rem, 14vw, 5rem); font-weight: 650;
-  font-variation-settings: "wdth" 78; letter-spacing: -.04em; line-height: 1.02;
+  font-variation-settings: "wdth" 94; letter-spacing: -.04em; line-height: 1.02;
   border-bottom: 1px solid var(--line-dark); padding-block: 8px;
 }
 .menu__foot { display: flex; gap: 24px; }
@@ -192,12 +192,12 @@ body.menu-open .nav::before { display: none; }
 .hero__statement em { color: var(--signal); font-size: 1.08em; }
 .hero__bottom { position: relative; align-self: end; }
 .hero__name {
-  font-family: var(--f-display); font-size: var(--fs-hero); font-weight: 700;
-  font-variation-settings: "wdth" 75, "opsz" 96; line-height: .8; letter-spacing: -.045em;
+  font-family: var(--f-display); font-size: var(--fs-hero); font-weight: 620;
+  font-variation-settings: "wdth" 100, "opsz" 96; line-height: .9; letter-spacing: -.028em;
   margin-left: -.04em; text-transform: none;
 }
-.hero__line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
-.hero__line--offset { padding-left: 14vw; display: flex; align-items: flex-start; gap: .12em; }
+.hero__line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; white-space: nowrap; }
+.hero__line--offset { padding-left: 9vw; display: flex; align-items: flex-start; gap: .12em; }
 .hero__initial {
   font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--signal);
   font-size: .42em; line-height: 1; letter-spacing: 0; margin-top: .18em;
@@ -245,7 +245,7 @@ body.menu-open .nav::before { display: none; }
 .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line-dark); }
 .stat__value {
   order: -1; font-family: var(--f-display); font-size: clamp(2.8rem, 5.6vw, 5.4rem); font-weight: 600;
-  line-height: .9; letter-spacing: -.045em; font-variation-settings: "wdth" 78; font-variant-numeric: tabular-nums;
+  line-height: .9; letter-spacing: -.03em; font-variation-settings: "wdth" 94; font-variant-numeric: tabular-nums;
 }
 .stat__label { font-weight: 500; }
 .stat__note { color: var(--muted-dark); }
@@ -260,7 +260,7 @@ body.menu-open .nav::before { display: none; }
 .section-head .label { grid-column: 1 / span 3; align-self: start; padding-top: 14px; }
 .section-head__title {
   grid-column: 4 / span 7; font-family: var(--f-display); font-size: var(--fs-h2); font-weight: 600;
-  line-height: .92; letter-spacing: -.045em; font-variation-settings: "wdth" 80, "opsz" 96;
+  line-height: .98; letter-spacing: -.03em; font-variation-settings: "wdth" 94, "opsz" 96; text-wrap: balance;
 }
 .section-head__title em { font-weight: 400; letter-spacing: -.02em; }
 .section-head__count { grid-column: 11 / span 2; justify-self: end; }
@@ -289,7 +289,7 @@ body.menu-open .nav::before { display: none; }
 .work__meta span:first-child { color: var(--signal); }
 .work__title {
   font-family: var(--f-display); font-size: var(--fs-h3); font-weight: 650; line-height: .95;
-  letter-spacing: -.04em; font-variation-settings: "wdth" 82, "opsz" 72;
+  letter-spacing: -.04em; font-variation-settings: "wdth" 96, "opsz" 72;
 }
 .work__title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .5s var(--ease-out); }
 .work__title a:hover { background-size: 100% 2px; }
@@ -301,7 +301,7 @@ body.menu-open .nav::before { display: none; }
 }
 .metrics__value {
   order: -1; font-family: var(--f-display); font-size: clamp(1.35rem, 1.8vw, 1.7rem); font-weight: 600;
-  letter-spacing: -.03em; font-variation-settings: "wdth" 80; white-space: nowrap;
+  letter-spacing: -.03em; font-variation-settings: "wdth" 94; white-space: nowrap;
 }
 .metrics__label { font-size: var(--fs-small); color: var(--muted-light); line-height: 1.35; }
 .work__stack { margin-top: 20px; color: var(--muted-light); line-height: 1.7; }

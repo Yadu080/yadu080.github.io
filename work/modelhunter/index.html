@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ModelHunter — Yadunandan M Nimbalkar</title>
-  <meta name="description" content="Load a model, run white- and black-box attacks, apply defences, explain with GradCAM and SHAP, and export PDF reports — every metric from real execution.">
+  <meta name="description" content="An adversarial-ML security lab: run white- and black-box attacks on vision models, apply defences, explain with GradCAM and SHAP, and export reports — every metric from real execution.">
   <meta property="og:title" content="Yadunandan M Nimbalkar — AI / ML Engineer">
   <meta property="og:description" content="Portfolio of Yadunandan M Nimbalkar — AI/ML engineer building recommendation systems, RAG assistants, speech and vision models in Bengaluru.">
   <meta name="theme-color" content="#0c0c0a">
@@ -64,14 +64,14 @@
 <article class="case">
   <header class="case__hero wrap">
     <a class="case__back mono" href="/#work">← All work</a>
-    <p class="label" data-hero-fade>ML security · 2026</p>
+    <p class="label" data-hero-fade>Adversarial ML security · 2026</p>
     <h1 class="case__title"><span class="hero__line"><span data-split>ModelHunter</span></span></h1>
-    <p class="case__kicker" data-hero-fade>Autonomous adversarial ML security evaluation platform.</p>
+    <p class="case__kicker" data-hero-fade>Attack a model, defend it, and measure exactly how much robustness each defence buys.</p>
 
     <dl class="case__facts" data-hero-fade>
       <div><dt class="label">Role</dt><dd>Team project</dd></div>
       <div><dt class="label">Discipline</dt><dd>ML Security</dd></div>
-      <div class="case__facts-stack"><dt class="label">Stack</dt><dd>PyTorch, FastAPI, SQLAlchemy, React, Captum, SHAP, Docker</dd></div>
+      <div class="case__facts-stack"><dt class="label">Stack</dt><dd>PyTorch, FastAPI, SQLAlchemy, React, Material-UI, Captum, SHAP, Docker</dd></div>
       <div><dt class="label">Links</dt><dd class="case__links">
         
         <a class="link" href="https://github.com/Yadu080/Model_Hunter" target="_blank" rel="noopener">Code ↗</a>
@@ -83,7 +83,7 @@
 
   <figure class="case__cover wrap" data-reveal-media>
     
-      <canvas class="cover" data-cover="grid" data-seed="modelhunter" data-label="ModelHunter"></canvas>
+      <img src="/media/projects/modelhunter-dashboard.webp" alt="ModelHunter — interface screenshot" decoding="async">
     
   </figure>
 
@@ -92,9 +92,11 @@
     
       <div data-reveal><dt>attacks: FGSM, PGD, C&amp;W, ZOO, HopSkipJump</dt><dd>5</dd></div>
     
-      <div data-reveal><dt>defence families</dt><dd>3</dd></div>
+      <div data-reveal><dt>defence families, compared run by run</dt><dd>3</dd></div>
     
-      <div data-reveal><dt>datasets: MNIST, CIFAR-10, GTSRB</dt><dd>3</dd></div>
+      <div data-reveal><dt>robustness score from adversarial accuracy, attack success and retained confidence</dt><dd>0–100</dd></div>
+    
+      <div data-reveal><dt>backend tests passing</dt><dd>27</dd></div>
     
   </dl>
   
@@ -102,11 +104,31 @@
   <div class="case__content wrap">
     <aside class="case__aside">
       <p class="label">Summary</p>
-      <p class="case__summary">Load a model, run white- and black-box attacks, apply defences, explain with GradCAM and SHAP, and export PDF reports — every metric from real execution.</p>
+      <p class="case__summary">An adversarial-ML security lab: run white- and black-box attacks on vision models, apply defences, explain with GradCAM and SHAP, and export reports — every metric from real execution.</p>
     </aside>
     <div class="prose">
       
-        <p>Evaluates the robustness of CNN, ResNet18 and MobileNetV2 models against adversarial attacks through a web dashboard. Defences include adversarial training, ensembles and input preprocessing; metrics cover clean vs adversarial accuracy, attack success rate, confidence shift, transferability and a robustness score. Runs on CUDA, Apple MPS or CPU with automatic detection.</p>
+        <h2>The problem</h2>
+<p>A model that scores 98% on clean test data can still be fooled by changes a person would never notice. ModelHunter makes that measurable: pick a model and a dataset, attack it, defend it, and see how much robustness each defence actually buys.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Models</strong>: CNN, ResNet18 and MobileNetV2; train, load or upload checkpoints</li>
+<li><strong>Datasets</strong>: MNIST, CIFAR-10 and GTSRB, downloaded on first use</li>
+<li><strong>Attacks</strong>: white-box FGSM, PGD and Carlini–Wagner; black-box ZOO and HopSkipJump</li>
+<li><strong>Defences</strong>: adversarial training, ensemble majority vote, and input preprocessing (Gaussian blur, JPEG, feature squeezing)</li>
+<li><strong>Explainability</strong>: GradCAM and SHAP show where the model looks before and after an attack</li>
+<li><strong>Reports</strong>: PDF, HTML and CSV, with every run stored in SQLite</li>
+</ul>
+<h2>Measuring robustness</h2>
+<p>Each evaluation reports clean and adversarial accuracy, accuracy drop, attack success rate, confidence shift, transferability and run time, rolled into one score:</p>
+<p><code>0.4 × adversarial accuracy + 0.3 × (100 − attack success rate) + 0.3 × retained confidence</code></p>
+<p>Scores are classed weak (0–30), moderate (31–60) or strong (61–100). Nothing on the dashboard is hard-coded: every value comes from running the real model, attack and defence.</p>
+<h2>Engineering</h2>
+<ul>
+<li>Thin FastAPI routes over a service layer; models, datasets, attacks and defences each sit in a registry, so adding one touches only its own folder</li>
+<li>Checkpoints load with <code>weights_only=True</code> to block malicious pickles, and uploads are checked against path traversal</li>
+<li>Runs on NVIDIA CUDA, Apple MPS or CPU with automatic detection; Docker Compose with an optional GPU profile</li>
+</ul>
       
     </div>
   </div>
@@ -114,9 +136,9 @@
   
 
   
-  <a class="next" href="/work/recomai/">
+  <a class="next" href="/work/voicepd/">
     <span class="label wrap">Next project</span>
-    <span class="next__title wrap">RECOMAI <span aria-hidden="true">→</span></span>
+    <span class="next__title wrap">Voice·PD <span aria-hidden="true">→</span></span>
   </a>
   
 </article>
