@@ -150,6 +150,7 @@
   /* ---------------- helpers ---------------- */
   function splitChars(el) {
     const text = el.textContent;
+    el.dataset.text = text;
     el.textContent = "";
     const frag = document.createDocumentFragment();
     for (const ch of text) {
@@ -184,7 +185,11 @@
   const heroChars = [];
   document.querySelectorAll("[data-split]").forEach((el) => heroChars.push(...splitChars(el)));
   const intro = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.15 });
-  if (heroChars.length) intro.from(heroChars, { yPercent: 105, duration: 1.25, stagger: 0.035 });
+  if (heroChars.length) intro.from(heroChars, {
+    yPercent: 105, duration: 1.25, stagger: 0.035,
+    // Put the name back as plain text once it has landed: no per-letter layers left to clip glyphs.
+    onComplete: () => document.querySelectorAll("[data-split]").forEach((el) => { el.textContent = el.dataset.text; }),
+  });
   if (document.querySelector("[data-hero-bg]")) {
     intro.from("[data-hero-bg]", { opacity: 0, scale: 1.14, duration: 2.6, ease: "expo.out" }, 0);
     gsap.to("[data-hero-bg]", {

@@ -214,7 +214,9 @@ body.menu-open .nav::before { display: none; }
   font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--signal);
   font-size: .42em; line-height: 1; letter-spacing: 0; margin-top: .18em;
 }
-.char { display: inline-block; will-change: transform; }
+/* Widen each animated letter's box (without moving it) so overhanging strokes, like the
+   arm of a final "r", are never clipped by its own layer (WebKit/Safari). */
+.char { display: inline-block; will-change: transform; padding: 0 .08em; margin: 0 -.08em; }
 .hero__meta {
   display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: clamp(24px, 3vw, 40px);
   padding-top: 18px; border-top: 1px solid var(--line-dark); font-size: var(--fs-small); line-height: 1.45;
