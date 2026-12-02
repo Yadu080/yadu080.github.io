@@ -63,6 +63,7 @@
     
 
 <section class="hero" aria-labelledby="hero-name">
+  <div class="hero__bg" aria-hidden="true"><img src="/media/profile/hero-landscape.webp" alt="" fetchpriority="high" decoding="async" data-hero-bg></div>
   <canvas class="hero__canvas" data-latent aria-hidden="true"></canvas>
   <div class="hero__labels" data-latent-labels aria-hidden="true"></div>
 
@@ -283,7 +284,7 @@
     <article class="work" data-work>
       <a class="work__media" href="/work/civicpulse-ai/" data-reveal-media tabindex="-1" aria-hidden="true">
         
-          <canvas class="cover" data-cover="rings" data-seed="civicpulse-ai" data-label="CivicPulse AI"></canvas>
+          <img src="/media/projects/civicpulse-dashboard.webp" alt="" loading="lazy" decoding="async">
         
       </a>
       <div class="work__body">
@@ -403,7 +404,7 @@
       
       <li class="row" data-category="genai">
         <a class="row__link" href="/work/civicpulse-ai/"
-           data-preview-style="rings" data-preview-seed="civicpulse-ai">
+           data-preview-img="/media/projects/civicpulse-dashboard.webp">
           <span class="row__year mono">2026</span>
           <span class="row__title">CivicPulse AI<span class="row__kicker">Community decision intelligence — not just answers, better decisions.</span></span>
           <span class="row__context">Google Gen AI Academy APAC · Top 20</span>
@@ -425,7 +426,7 @@
       
       <li class="row" data-category="genai">
         <a class="row__link" href="/work/clauseguard/"
-           data-preview-style="bars" data-preview-seed="clauseguard">
+           data-preview-img="/media/projects/clauseguard-compare.webp">
           <span class="row__year mono">2026</span>
           <span class="row__title">ClauseGuard<span class="row__kicker">Catches the rewrite that quietly changed the rule.</span></span>
           <span class="row__context">Explainable NLP</span>
@@ -436,7 +437,7 @@
       
       <li class="row" data-category="genai">
         <a class="row__link" href="/work/synapse-notebook/"
-           data-preview-style="waves" data-preview-seed="synapse-notebook">
+           data-preview-img="/media/projects/synapse-workspace.webp">
           <span class="row__year mono">2026</span>
           <span class="row__title">Synapse Notebook<span class="row__kicker">An AI-first workspace for reading across documents.</span></span>
           <span class="row__context">Knowledge tools</span>
@@ -447,7 +448,7 @@
       
       <li class="row" data-category="genai">
         <a class="row__link" href="/work/shopease-rag-support-assistant/"
-           data-preview-style="constellation" data-preview-seed="shopease-rag-support-assistant">
+           data-preview-img="/media/projects/shopease-chat.webp">
           <span class="row__year mono">2026</span>
           <span class="row__title">ShopEase RAG Support Assistant<span class="row__kicker">Customer support that escalates instead of hallucinating.</span></span>
           <span class="row__context">Production RAG</span>
@@ -469,7 +470,7 @@
       
       <li class="row" data-category="genai">
         <a class="row__link" href="/work/gemini-journal-reflections-vault/"
-           data-preview-style="waves" data-preview-seed="gemini-journal-reflections-vault">
+           data-preview-img="/media/projects/gemini-journal.webp">
           <span class="row__year mono">2026</span>
           <span class="row__title">Gemini Journal &amp; Reflections Vault<span class="row__kicker">A private thought partner with tenant-isolated storage.</span></span>
           <span class="row__context">Google Cloud · Accelerate AI with Cloud Run</span>
@@ -491,7 +492,7 @@
       
       <li class="row" data-category="genai">
         <a class="row__link" href="/work/resume-screener-ai/"
-           data-preview-style="bars" data-preview-seed="resume-screener-ai">
+           data-preview-img="/media/projects/resume-langsmith.webp">
           <span class="row__year mono">2026</span>
           <span class="row__title">Resume Screener AI<span class="row__kicker">Extract → match → score → explain → verdict.</span></span>
           <span class="row__context">LLM pipelines</span>
@@ -513,7 +514,7 @@
       
       <li class="row" data-category="genai">
         <a class="row__link" href="/work/ai-pdf-summarizer/"
-           data-preview-style="waves" data-preview-seed="ai-pdf-summarizer">
+           data-preview-img="/media/projects/pdf-summarizer.webp">
           <span class="row__year mono">2026</span>
           <span class="row__title">AI PDF Summarizer<span class="row__kicker">Five summary styles, three export formats.</span></span>
           <span class="row__context">Document AI</span>
@@ -524,7 +525,7 @@
       
       <li class="row" data-category="health">
         <a class="row__link" href="/work/asd-early-screen/"
-           data-preview-style="rings" data-preview-seed="asd-early-screen">
+           data-preview-img="/media/projects/asd-system-flow.webp">
           <span class="row__year mono">2025</span>
           <span class="row__title">ASD Early-Screen<span class="row__kicker">Secure, explainable early autism-risk screening on IBM LinuxONE.</span></span>
           <span class="row__context">IBM Z Datathon 2025</span>
@@ -546,7 +547,7 @@
       
       <li class="row" data-category="ml">
         <a class="row__link" href="/work/toxic-plant-identification/"
-           data-preview-style="grid" data-preview-seed="toxic-plant-identification">
+           data-preview-img="/media/projects/toxic-plant-screens.webp">
           <span class="row__year mono">2024</span>
           <span class="row__title">Toxic Plant Identification<span class="row__kicker">A CNN that tells toxic plants from safe ones.</span></span>
           <span class="row__context">IBM Z Datathon 2024</span>

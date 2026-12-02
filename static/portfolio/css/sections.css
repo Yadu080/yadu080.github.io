@@ -241,6 +241,8 @@
   .hero__hint { display: none !important; }
   .hero__scroll { display: none; }
   :root { --fs-hero: 16.4vw; }
+  .hero__bg img { object-position: 64% 40%; opacity: 1; }
+  .hero__bg::after { background: linear-gradient(180deg, rgba(12,12,10,.55) 0%, rgba(12,12,10,0) 22%, rgba(12,12,10,0) 62%, rgba(12,12,10,.45) 84%, var(--ink) 100%); }
   .hero__line--offset { padding-left: 0; }
   .intro, .section-head { grid-template-columns: 1fr; gap: 20px; }
   .intro__head, .intro__text, .section-head .label, .section-head__title { grid-column: 1; }

@@ -185,6 +185,13 @@
   document.querySelectorAll("[data-split]").forEach((el) => heroChars.push(...splitChars(el)));
   const intro = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.15 });
   if (heroChars.length) intro.from(heroChars, { yPercent: 105, duration: 1.25, stagger: 0.035 });
+  if (document.querySelector("[data-hero-bg]")) {
+    intro.from("[data-hero-bg]", { opacity: 0, scale: 1.14, duration: 2.6, ease: "expo.out" }, 0);
+    gsap.to("[data-hero-bg]", {
+      yPercent: 14, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+    });
+  }
   intro.from(".hero__initial", { opacity: 0, y: 20, duration: 1 }, 0.5);
   intro.to("[data-hero-fade]", { opacity: 1, duration: 1, stagger: 0.08, ease: "power2.out" }, 0.45);
   intro.from("[data-hero-fade]", { y: 18, duration: 1.1, stagger: 0.08 }, 0.45);
