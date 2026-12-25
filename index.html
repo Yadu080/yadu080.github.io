@@ -63,7 +63,7 @@
     
 
 <section class="hero" aria-labelledby="hero-name">
-  <div class="hero__bg" aria-hidden="true"><img src="/media/profile/hero-landscape.webp" srcset="/media/resized/profile/hero-landscape-900w.webp 900w, /media/resized/profile/hero-landscape-1600w.webp 1600w, /media/profile/hero-landscape.webp 2400w" sizes="100vw" alt="" fetchpriority="high" decoding="async" data-hero-bg></div>
+  <div class="hero__bg" aria-hidden="true"><img src="/media/profile/hero-flow.webp" srcset="/media/resized/profile/hero-flow-900w.webp 900w, /media/resized/profile/hero-flow-1600w.webp 1600w, /media/profile/hero-flow.webp 2400w" sizes="100vw" alt="" fetchpriority="high" decoding="async" data-hero-bg></div>
   <canvas class="hero__canvas" data-latent aria-hidden="true"></canvas>
   <div class="hero__labels" data-latent-labels aria-hidden="true"></div>
 
@@ -132,7 +132,7 @@
 
     
     <article class="work" data-work>
-      <a class="work__media" href="/work/recomai/" data-reveal-media tabindex="-1" aria-hidden="true">
+      <a class="work__media" href="/work/recomai/" data-reveal-media data-tilt tabindex="-1" aria-hidden="true">
         
           <img src="/media/projects/recomai-landing.webp" srcset="/media/resized/projects/recomai-landing-640w.webp 640w, /media/resized/projects/recomai-landing-1200w.webp 1200w, /media/projects/recomai-landing.webp 2000w" sizes="(max-width: 860px) 100vw, 58vw" alt="" loading="lazy" decoding="async">
         
@@ -162,7 +162,7 @@
     </article>
     
     <article class="work" data-work>
-      <a class="work__media" href="/work/business-entity-resolution/" data-reveal-media tabindex="-1" aria-hidden="true">
+      <a class="work__media" href="/work/business-entity-resolution/" data-reveal-media data-tilt tabindex="-1" aria-hidden="true">
         
           <canvas class="cover" data-cover="constellation" data-seed="business-entity-resolution" data-label="Business Entity Resolution"></canvas>
         
@@ -192,7 +192,7 @@
     </article>
     
     <article class="work" data-work>
-      <a class="work__media" href="/work/silence-engine/" data-reveal-media tabindex="-1" aria-hidden="true">
+      <a class="work__media" href="/work/silence-engine/" data-reveal-media data-tilt tabindex="-1" aria-hidden="true">
         
           <img src="/media/projects/silence-dashboard.webp" srcset="/media/resized/projects/silence-dashboard-640w.webp 640w, /media/resized/projects/silence-dashboard-1200w.webp 1200w, /media/projects/silence-dashboard.webp 2000w" sizes="(max-width: 860px) 100vw, 58vw" alt="" loading="lazy" decoding="async">
         
@@ -222,7 +222,7 @@
     </article>
     
     <article class="work" data-work>
-      <a class="work__media" href="/work/musicdna/" data-reveal-media tabindex="-1" aria-hidden="true">
+      <a class="work__media" href="/work/musicdna/" data-reveal-media data-tilt tabindex="-1" aria-hidden="true">
         
           <img src="/media/projects/musicdna-galaxy.webp" srcset="/media/resized/projects/musicdna-galaxy-640w.webp 640w, /media/resized/projects/musicdna-galaxy-1200w.webp 1200w, /media/projects/musicdna-galaxy.webp 2000w" sizes="(max-width: 860px) 100vw, 58vw" alt="" loading="lazy" decoding="async">
         
@@ -252,7 +252,7 @@
     </article>
     
     <article class="work" data-work>
-      <a class="work__media" href="/work/modelhunter/" data-reveal-media tabindex="-1" aria-hidden="true">
+      <a class="work__media" href="/work/modelhunter/" data-reveal-media data-tilt tabindex="-1" aria-hidden="true">
         
           <img src="/media/projects/modelhunter-dashboard.webp" srcset="/media/resized/projects/modelhunter-dashboard-640w.webp 640w, /media/resized/projects/modelhunter-dashboard-1200w.webp 1200w, /media/projects/modelhunter-dashboard.webp 2000w" sizes="(max-width: 860px) 100vw, 58vw" alt="" loading="lazy" decoding="async">
         
@@ -282,7 +282,7 @@
     </article>
     
     <article class="work" data-work>
-      <a class="work__media" href="/work/voicepd/" data-reveal-media tabindex="-1" aria-hidden="true">
+      <a class="work__media" href="/work/voicepd/" data-reveal-media data-tilt tabindex="-1" aria-hidden="true">
         
           <img src="/media/projects/voicepd-home.webp" srcset="/media/resized/projects/voicepd-home-640w.webp 640w, /media/resized/projects/voicepd-home-1200w.webp 1200w, /media/projects/voicepd-home.webp 2000w" sizes="(max-width: 860px) 100vw, 58vw" alt="" loading="lazy" decoding="async">
         
@@ -312,7 +312,7 @@
     </article>
     
     <article class="work" data-work>
-      <a class="work__media" href="/work/civicpulse-ai/" data-reveal-media tabindex="-1" aria-hidden="true">
+      <a class="work__media" href="/work/civicpulse-ai/" data-reveal-media data-tilt tabindex="-1" aria-hidden="true">
         
           <img src="/media/projects/civicpulse-dashboard.webp" srcset="/media/resized/projects/civicpulse-dashboard-640w.webp 640w, /media/resized/projects/civicpulse-dashboard-1200w.webp 1200w, /media/projects/civicpulse-dashboard.webp 1678w" sizes="(max-width: 860px) 100vw, 58vw" alt="" loading="lazy" decoding="async">
         
@@ -372,14 +372,13 @@
       
     </div>
 
-    <ol class="rows" data-rows>
+    <ol class="rows" data-rows data-hover-preview>
       <li class="rows__head mono" aria-hidden="true">
         <span>Year</span><span>Project</span><span>Context</span><span>Stack</span><span></span>
       </li>
       
       <li class="row" data-category="ml">
-        <a class="row__link" href="/work/recomai/"
-           data-preview-img="/media/projects/recomai-landing.webp">
+        <a class="row__link" href="/work/recomai/" data-preview-img="/media/resized/projects/recomai-landing-800w.webp" data-preview-label="2026 · Recommendation systems">
           <span class="row__year mono">2026</span>
           <span class="row__title">RECOMAI<span class="row__kicker">A two-stage neural movie recommender, built from scratch and deployed.</span></span>
           <span class="row__context">Recommendation systems</span>
@@ -389,8 +388,7 @@
       </li>
       
       <li class="row" data-category="data">
-        <a class="row__link" href="/work/business-entity-resolution/"
-           data-preview-style="constellation" data-preview-seed="business-entity-resolution">
+        <a class="row__link" href="/work/business-entity-resolution/" data-preview-style="constellation" data-preview-seed="business-entity-resolution" data-preview-label="2026 · Amazon ML Challenge 2026 · 72-hour hackathon">
           <span class="row__year mono">2026</span>
           <span class="row__title">Business Entity Resolution<span class="row__kicker">Knowing when two messy records are the same business — and when they are not.</span></span>
           <span class="row__context">Amazon ML Challenge 2026 · 72-hour hackathon</span>
@@ -400,8 +398,7 @@
       </li>
       
       <li class="row" data-category="data">
-        <a class="row__link" href="/work/silence-engine/"
-           data-preview-img="/media/projects/silence-dashboard.webp">
+        <a class="row__link" href="/work/silence-engine/" data-preview-img="/media/resized/projects/silence-dashboard-800w.webp" data-preview-label="2026 · IBM Z Datathon 2026 · Wildcard theme">
           <span class="row__year mono">2026</span>
           <span class="row__title">Silence Engine<span class="row__kicker">Detect what should have happened, but didn&#x27;t.</span></span>
           <span class="row__context">IBM Z Datathon 2026 · Wildcard theme</span>
@@ -411,8 +408,7 @@
       </li>
       
       <li class="row" data-category="ml">
-        <a class="row__link" href="/work/musicdna/"
-           data-preview-img="/media/projects/musicdna-galaxy.webp">
+        <a class="row__link" href="/work/musicdna/" data-preview-img="/media/resized/projects/musicdna-galaxy-800w.webp" data-preview-label="2026 · Taste modelling · 3D visualisation">
           <span class="row__year mono">2026</span>
           <span class="row__title">MusicDNA<span class="row__kicker">Your taste, mapped — a galaxy of artists you can fly through.</span></span>
           <span class="row__context">Taste modelling · 3D visualisation</span>
@@ -422,8 +418,7 @@
       </li>
       
       <li class="row" data-category="security">
-        <a class="row__link" href="/work/modelhunter/"
-           data-preview-img="/media/projects/modelhunter-dashboard.webp">
+        <a class="row__link" href="/work/modelhunter/" data-preview-img="/media/resized/projects/modelhunter-dashboard-800w.webp" data-preview-label="2026 · Adversarial ML security">
           <span class="row__year mono">2026</span>
           <span class="row__title">ModelHunter<span class="row__kicker">Attack a model, defend it, and measure exactly how much robustness each defence buys.</span></span>
           <span class="row__context">Adversarial ML security</span>
@@ -433,8 +428,7 @@
       </li>
       
       <li class="row" data-category="health">
-        <a class="row__link" href="/work/voicepd/"
-           data-preview-img="/media/projects/voicepd-home.webp">
+        <a class="row__link" href="/work/voicepd/" data-preview-img="/media/resized/projects/voicepd-home-800w.webp" data-preview-label="2026 · AI for health · Paper at ICITEEB-2026">
           <span class="row__year mono">2026</span>
           <span class="row__title">Voice·PD<span class="row__kicker">Screening for Parkinson&#x27;s disease from three seconds of voice.</span></span>
           <span class="row__context">AI for health · Paper at ICITEEB-2026</span>
@@ -444,8 +438,7 @@
       </li>
       
       <li class="row" data-category="genai">
-        <a class="row__link" href="/work/civicpulse-ai/"
-           data-preview-img="/media/projects/civicpulse-dashboard.webp">
+        <a class="row__link" href="/work/civicpulse-ai/" data-preview-img="/media/resized/projects/civicpulse-dashboard-800w.webp" data-preview-label="2026 · Google Gen AI Academy APAC · Top 20">
           <span class="row__year mono">2026</span>
           <span class="row__title">CivicPulse AI<span class="row__kicker">Community decision intelligence — not just answers, better decisions.</span></span>
           <span class="row__context">Google Gen AI Academy APAC · Top 20</span>
@@ -455,8 +448,7 @@
       </li>
       
       <li class="row" data-category="genai">
-        <a class="row__link" href="/work/ai-codebase-analyzer/"
-           data-preview-img="/media/projects/codebase-analyzer.webp">
+        <a class="row__link" href="/work/ai-codebase-analyzer/" data-preview-img="/media/resized/projects/codebase-analyzer-800w.webp" data-preview-label="2026 · Retrieval-augmented generation">
           <span class="row__year mono">2026</span>
           <span class="row__title">AI Codebase Analyzer<span class="row__kicker">Ask any GitHub repository questions in plain English.</span></span>
           <span class="row__context">Retrieval-augmented generation</span>
@@ -466,8 +458,7 @@
       </li>
       
       <li class="row" data-category="genai">
-        <a class="row__link" href="/work/clauseguard/"
-           data-preview-img="/media/projects/clauseguard-compare.webp">
+        <a class="row__link" href="/work/clauseguard/" data-preview-img="/media/resized/projects/clauseguard-compare-800w.webp" data-preview-label="2026 · Explainable NLP">
           <span class="row__year mono">2026</span>
           <span class="row__title">ClauseGuard<span class="row__kicker">Catches the rewrite that quietly changed the rule.</span></span>
           <span class="row__context">Explainable NLP</span>
@@ -477,8 +468,7 @@
       </li>
       
       <li class="row" data-category="genai">
-        <a class="row__link" href="/work/synapse-notebook/"
-           data-preview-img="/media/projects/synapse-workspace.webp">
+        <a class="row__link" href="/work/synapse-notebook/" data-preview-img="/media/resized/projects/synapse-workspace-800w.webp" data-preview-label="2026 · Knowledge tools">
           <span class="row__year mono">2026</span>
           <span class="row__title">Synapse Notebook<span class="row__kicker">An AI-first workspace for reading across documents.</span></span>
           <span class="row__context">Knowledge tools</span>
@@ -488,8 +478,7 @@
       </li>
       
       <li class="row" data-category="genai">
-        <a class="row__link" href="/work/shopease-rag-support-assistant/"
-           data-preview-img="/media/projects/shopease-chat.webp">
+        <a class="row__link" href="/work/shopease-rag-support-assistant/" data-preview-img="/media/resized/projects/shopease-chat-800w.webp" data-preview-label="2026 · Production RAG">
           <span class="row__year mono">2026</span>
           <span class="row__title">ShopEase RAG Support Assistant<span class="row__kicker">Customer support that escalates instead of hallucinating.</span></span>
           <span class="row__context">Production RAG</span>
@@ -499,8 +488,7 @@
       </li>
       
       <li class="row" data-category="fullstack">
-        <a class="row__link" href="/work/zephvion-voice-agent/"
-           data-preview-style="bars" data-preview-seed="zephvion-voice-agent">
+        <a class="row__link" href="/work/zephvion-voice-agent/" data-preview-style="bars" data-preview-seed="zephvion-voice-agent" data-preview-label="2026 · Voice AI automation">
           <span class="row__year mono">2026</span>
           <span class="row__title">Zephvion Voice Agent<span class="row__kicker">An AI receptionist that answers calls 24/7.</span></span>
           <span class="row__context">Voice AI automation</span>
@@ -510,8 +498,7 @@
       </li>
       
       <li class="row" data-category="genai">
-        <a class="row__link" href="/work/gemini-journal-reflections-vault/"
-           data-preview-img="/media/projects/gemini-journal.webp">
+        <a class="row__link" href="/work/gemini-journal-reflections-vault/" data-preview-img="/media/resized/projects/gemini-journal-800w.webp" data-preview-label="2026 · Google Cloud · Accelerate AI with Cloud Run">
           <span class="row__year mono">2026</span>
           <span class="row__title">Gemini Journal &amp; Reflections Vault<span class="row__kicker">A private thought partner with tenant-isolated storage.</span></span>
           <span class="row__context">Google Cloud · Accelerate AI with Cloud Run</span>
@@ -521,8 +508,7 @@
       </li>
       
       <li class="row" data-category="fullstack">
-        <a class="row__link" href="/work/whatsapp-ordering-bot/"
-           data-preview-style="grid" data-preview-seed="whatsapp-ordering-bot">
+        <a class="row__link" href="/work/whatsapp-ordering-bot/" data-preview-style="grid" data-preview-seed="whatsapp-ordering-bot" data-preview-label="2026 · Commerce automation">
           <span class="row__year mono">2026</span>
           <span class="row__title">WhatsApp Ordering Bot<span class="row__kicker">Browse, cart, checkout and pay without leaving the chat.</span></span>
           <span class="row__context">Commerce automation</span>
@@ -532,8 +518,7 @@
       </li>
       
       <li class="row" data-category="genai">
-        <a class="row__link" href="/work/resume-screener-ai/"
-           data-preview-img="/media/projects/resume-langsmith.webp">
+        <a class="row__link" href="/work/resume-screener-ai/" data-preview-img="/media/resized/projects/resume-langsmith-800w.webp" data-preview-label="2026 · LLM pipelines">
           <span class="row__year mono">2026</span>
           <span class="row__title">Resume Screener AI<span class="row__kicker">Extract → match → score → explain → verdict.</span></span>
           <span class="row__context">LLM pipelines</span>
@@ -543,8 +528,7 @@
       </li>
       
       <li class="row" data-category="genai">
-        <a class="row__link" href="/work/lexassist/"
-           data-preview-style="constellation" data-preview-seed="lexassist">
+        <a class="row__link" href="/work/lexassist/" data-preview-style="constellation" data-preview-seed="lexassist" data-preview-label="2026 · Google GenAI APAC Challenge">
           <span class="row__year mono">2026</span>
           <span class="row__title">LexAssist<span class="row__kicker">Legal-document Q&amp;A for people who can&#x27;t afford a lawyer for every contract.</span></span>
           <span class="row__context">Google GenAI APAC Challenge</span>
@@ -554,8 +538,7 @@
       </li>
       
       <li class="row" data-category="genai">
-        <a class="row__link" href="/work/ai-pdf-summarizer/"
-           data-preview-img="/media/projects/pdf-summarizer.webp">
+        <a class="row__link" href="/work/ai-pdf-summarizer/" data-preview-img="/media/resized/projects/pdf-summarizer-800w.webp" data-preview-label="2026 · Document AI">
           <span class="row__year mono">2026</span>
           <span class="row__title">AI PDF Summarizer<span class="row__kicker">Five summary styles, three export formats.</span></span>
           <span class="row__context">Document AI</span>
@@ -565,8 +548,7 @@
       </li>
       
       <li class="row" data-category="health">
-        <a class="row__link" href="/work/asd-early-screen/"
-           data-preview-img="/media/projects/asd-system-flow.webp">
+        <a class="row__link" href="/work/asd-early-screen/" data-preview-img="/media/resized/projects/asd-system-flow-800w.webp" data-preview-label="2025 · IBM Z Datathon 2025">
           <span class="row__year mono">2025</span>
           <span class="row__title">ASD Early-Screen<span class="row__kicker">Secure, explainable early autism-risk screening on IBM LinuxONE.</span></span>
           <span class="row__context">IBM Z Datathon 2025</span>
@@ -576,8 +558,7 @@
       </li>
       
       <li class="row" data-category="coursework">
-        <a class="row__link" href="/work/mentcare-patient-management/"
-           data-preview-style="rings" data-preview-seed="mentcare-patient-management">
+        <a class="row__link" href="/work/mentcare-patient-management/" data-preview-style="rings" data-preview-seed="mentcare-patient-management" data-preview-label="2025 · Software engineering">
           <span class="row__year mono">2025</span>
           <span class="row__title">Mentcare Patient Management<span class="row__kicker">A software-engineering case study.</span></span>
           <span class="row__context">Software engineering</span>
@@ -587,8 +568,7 @@
       </li>
       
       <li class="row" data-category="ml">
-        <a class="row__link" href="/work/toxic-plant-identification/"
-           data-preview-img="/media/projects/toxic-plant-screens.webp">
+        <a class="row__link" href="/work/toxic-plant-identification/" data-preview-img="/media/resized/projects/toxic-plant-screens-800w.webp" data-preview-label="2024 · IBM Z Datathon 2024">
           <span class="row__year mono">2024</span>
           <span class="row__title">Toxic Plant Identification<span class="row__kicker">A CNN that tells toxic plants from safe ones.</span></span>
           <span class="row__context">IBM Z Datathon 2024</span>
@@ -599,9 +579,6 @@
       
     </ol>
     <p class="archive__note mono">New repositories are imported from GitHub in the site's studio — they appear here once published.</p>
-  </div>
-  <div class="preview" data-preview aria-hidden="true">
-    <div class="preview__inner"><img alt="" data-preview-target-img><canvas class="cover" data-preview-target-canvas></canvas></div>
   </div>
 </section>
 
@@ -945,6 +922,8 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="/static/portfolio/js/covers.js" defer></script>
   <script src="/static/portfolio/js/site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js" defer></script>
+  <script src="/static/portfolio/js/motion-fx.js" defer></script>
   
 <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module" src="/static/portfolio/js/latent.js"></script>

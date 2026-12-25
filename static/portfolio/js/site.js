@@ -102,34 +102,6 @@
     })
   );
 
-  /* ---------------- archive cursor preview (desktop only) ---------------- */
-  const preview = document.querySelector("[data-preview]");
-  if (preview && finePointer && window.gsap) {
-    const img = preview.querySelector("[data-preview-target-img]");
-    const canvas = preview.querySelector("[data-preview-target-canvas]");
-    const xTo = gsap.quickTo(preview, "x", { duration: 0.5, ease: "power3" });
-    const yTo = gsap.quickTo(preview, "y", { duration: 0.5, ease: "power3" });
-    gsap.set(preview, { xPercent: -50, yPercent: -50 });
-    addEventListener("mousemove", (e) => { xTo(e.clientX + 190); yTo(e.clientY); }, { passive: true });
-    document.querySelectorAll(".row__link").forEach((link) => {
-      link.addEventListener("mouseenter", () => {
-        if (link.dataset.previewImg) {
-          img.src = link.dataset.previewImg; img.hidden = false; canvas.hidden = true;
-        } else {
-          img.hidden = true; canvas.hidden = false;
-          canvas.dataset.drawn = "";
-          window.drawCover?.(canvas, link.dataset.previewStyle, link.dataset.previewSeed);
-        }
-        preview.classList.add("is-on");
-        gsap.to(preview, { scale: 1, duration: 0.45, ease: "power3.out" });
-      });
-      link.addEventListener("mouseleave", () => {
-        preview.classList.remove("is-on");
-        gsap.to(preview, { scale: 0.85, duration: 0.35, ease: "power3.out" });
-      });
-    });
-  }
-
   /* ---------------- magnetic contact link ---------------- */
   if (finePointer && window.gsap) {
     document.querySelectorAll("[data-magnetic]").forEach((el) => {
@@ -149,16 +121,24 @@
 
   /* ---------------- helpers ---------------- */
   function splitChars(el) {
+    // Letters are grouped per word (kept on one line) so long titles wrap only between words.
     const text = el.textContent;
     el.dataset.text = text;
     el.textContent = "";
     const frag = document.createDocumentFragment();
-    for (const ch of text) {
-      const s = document.createElement("span");
-      s.className = "char";
-      s.textContent = ch === " " ? " " : ch;
-      frag.appendChild(s);
-    }
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+      const word = document.createElement("span");
+      word.className = "char-word";
+      for (const ch of part) {
+        const s = document.createElement("span");
+        s.className = "char";
+        s.textContent = ch;
+        word.appendChild(s);
+      }
+      frag.appendChild(word);
+    });
     el.appendChild(frag);
     return el.querySelectorAll(".char");
   }
