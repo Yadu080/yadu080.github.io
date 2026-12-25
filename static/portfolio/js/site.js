@@ -32,7 +32,7 @@
   /* ---------------- smooth scroll ---------------- */
   let lenis = null;
   if (motion && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    lenis = new Lenis({ duration: 1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -186,12 +186,12 @@
   document.querySelectorAll("[data-split]").forEach((el) => heroChars.push(...splitChars(el)));
   const intro = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.15 });
   if (heroChars.length) intro.from(heroChars, {
-    yPercent: 105, duration: 1.25, stagger: 0.035,
+    yPercent: 105, duration: 0.95, stagger: 0.03,
     // Put the name back as plain text once it has landed: no per-letter layers left to clip glyphs.
     onComplete: () => document.querySelectorAll("[data-split]").forEach((el) => { el.textContent = el.dataset.text; }),
   });
   if (document.querySelector("[data-hero-bg]")) {
-    intro.from("[data-hero-bg]", { opacity: 0, scale: 1.14, duration: 2.6, ease: "expo.out" }, 0);
+    intro.from("[data-hero-bg]", { opacity: 0, scale: 1.1, duration: 1.6, ease: "expo.out" }, 0);
     gsap.to("[data-hero-bg]", {
       yPercent: 14, ease: "none",
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
@@ -221,21 +221,21 @@
   /* ---------------- generic reveals ---------------- */
   ScrollTrigger.batch("[data-reveal]", {
     start: "top 90%", once: true,
-    onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 1, stagger: 0.07, ease: "expo.out", overwrite: true }),
+    onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.06, ease: "expo.out", overwrite: true }),
   });
   document.querySelectorAll("[data-reveal-media]").forEach((el) => {
     gsap.to(el, {
-      clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.out",
+      clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out",
       scrollTrigger: { trigger: el, start: "top 88%", once: true },
     });
     const inner = el.querySelector("img, canvas");
-    if (inner) gsap.fromTo(inner, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    if (inner) gsap.fromTo(inner, { scale: 1.12 }, { scale: 1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
   });
 
   /* work rows: body text rises in after its image */
   document.querySelectorAll("[data-work]").forEach((w) => {
     gsap.from(w.querySelectorAll(".work__meta, .work__title, .work__kicker, .metrics > div, .work__stack, .work__links"), {
-      y: 30, opacity: 0, duration: 1, stagger: 0.06, ease: "expo.out",
+      y: 24, opacity: 0, duration: 0.7, stagger: 0.05, ease: "expo.out",
       scrollTrigger: { trigger: w, start: "top 78%", once: true },
     });
   });
@@ -250,7 +250,7 @@
     const decimals = (num.split(".")[1] || "").length;
     const obj = { v: 0 };
     gsap.to(obj, {
-      v: target, duration: 1.6, ease: "power3.out",
+      v: target, duration: 1.1, ease: "power3.out",
       scrollTrigger: { trigger: el, start: "top 88%", once: true },
       onUpdate: () => (el.textContent = pre + obj.v.toFixed(decimals) + post),
       onComplete: () => (el.textContent = raw),
