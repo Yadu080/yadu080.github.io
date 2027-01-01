@@ -95,7 +95,7 @@
 </figure>
 
   
-  <dl class="case__metrics facts"><div><dt>Recall@100 on 2,000 held-out users</dt><dd>29.5%</dd></div><div><dt>retrieval → ranked results</dt><dd>~20 ms</dd></div><div><dt>honest validation AUC after a leakage audit (was 0.98)</dt><dd>0.93</dd></div><div><dt>films in the served catalogue</dt><dd>10,523</dd></div></dl>
+  <dl class="case__metrics facts"><div><dt>Recall@100 on 2,000 sampled users</dt><dd>29.5%</dd></div><div><dt>retrieval → ranked results</dt><dd>~20 ms</dd></div><div><dt>honest validation AUC after a leakage audit (was 0.98)</dt><dd>0.93</dd></div><div><dt>films in the served catalogue</dt><dd>10,523</dd></div></dl>
   
 
   <div class="case__body">
@@ -113,7 +113,7 @@
 <p>New users have no learned embedding, so one is synthesised by averaging the item vectors of films in their chosen genres — placing them in the same space as trained users with no special-casing downstream.</p>
 <h2>Results</h2>
 <ul>
-<li>Recall@10 = 11.7% (about 123× random), Recall@100 = 29.5%, NDCG@100 = 11.2% on 2,000 held-out users</li>
+<li>Recall@10 = 11.7% (about 123× random), Recall@100 = 29.5%, NDCG@100 = 11.2% on 2,000 sampled users</li>
 <li>~20 ms typical latency from retrieval to ranked results, served by FastAPI + PostgreSQL</li>
 </ul>
       
@@ -165,7 +165,7 @@
 </section>
 
 <div class="case__foot"><footer class="foot">
-  <span>© 2026 Yadunandan M Nimbalkar</span>
+  <span>© 2027 Yadunandan M Nimbalkar</span>
   <button class="text-btn" type="button" data-effects aria-pressed="false">Effects: <span data-effects-word>reduced</span></button>
   <a class="link" href="#main" data-top>Back to top</a>
 </footer>
