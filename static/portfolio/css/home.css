@@ -8,7 +8,7 @@
 
 /* ------------------------------------------------ hero: name first, pitch under it, form beside it */
 .hero { --name-size: min(calc((100vw - 2 * var(--gut)) * .84 / var(--name-em, 7.574)), 25svh); position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: 24px; min-height: max(100svh, 640px); padding: clamp(92px, 12.5svh, 128px) var(--gut) clamp(24px, 4svh, 44px); }
-.hero__stage { position: absolute; right: 0; top: calc(clamp(92px, 12.5svh, 128px) + var(--name-size) * .5); bottom: 0; width: 62vw; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hero__stage { position: absolute; right: 0; top: calc(clamp(92px, 12.5svh, 128px) + var(--name-size) * 1.05); bottom: 0; width: 62vw; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .hero__stage:active { cursor: grabbing; }
 .hero__stage.is-hit { cursor: pointer; }
 .still { width: 100%; height: 100%; object-fit: contain; }
@@ -19,6 +19,9 @@
 .name__mid { color: var(--accent); margin-right: .2em; }
 .hero__intro { grid-column: 1 / span 5; grid-row: 2; position: relative; padding-top: clamp(26px, 4.6svh, 52px); }
 .hero__statement { font-size: clamp(2.1rem, 3.7vw, 3.9rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 500; font-stretch: 84%; max-width: 12ch; text-wrap: balance; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.chips li { padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); font-size: var(--t-small); font-weight: 500; line-height: 1.35; text-wrap: balance; text-align: center; }
+.hero__proof { order: 2; color: var(--soft); }
 .hero__who { margin-top: 22px; max-width: 40ch; color: var(--soft); }
 .hero__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .hero__links { display: flex; gap: 22px; margin-top: 24px; }
@@ -70,7 +73,7 @@ html[data-motion="on"]:not(.type-pending) .hero__intro > :nth-child(n+3) { anima
 .also { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(56px, 7vw, 120px) clamp(20px, 3vw, 52px); padding: clamp(80px, 9vw, 150px) var(--gut) clamp(90px, 11vw, 190px); }
 .also__item:nth-child(even) { transform: translateY(clamp(48px, 7vw, 120px)); }
 .also__item:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.5fr 1fr; column-gap: clamp(20px, 3vw, 52px); align-items: end; margin-top: clamp(20px, 4vw, 70px); }
-.also__item:last-child:nth-child(odd) .also__media { grid-row: 1 / span 4; }
+.also__item:last-child:nth-child(odd) .also__media { grid-row: 1 / span 5; }
 .also__item:last-child:nth-child(odd) .also__title { align-self: end; }
 .also__media { display: block; padding: clamp(18px, 3.4vw, 58px) clamp(18px, 3.4vw, 58px) 0; overflow: hidden; border-radius: var(--radius); background: var(--panel); aspect-ratio: 16/11; }
 .also__media .shots { height: auto; aspect-ratio: var(--ratio); }
@@ -124,14 +127,17 @@ html[data-motion="on"]:not(.type-pending) .hero__intro > :nth-child(n+3) { anima
 /* ------------------------------------------------ record: a ranking is a position in a crowd */
 .record { padding: var(--gap) var(--gut) 0; }
 .place { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
-.place + .place { margin-top: clamp(64px, 8vw, 132px); }
+.record__earlier { margin-top: 40px; color: var(--soft); text-wrap: balance; }
+.honours:first-child { margin-top: 0; }
+.honour:only-child { grid-column: 1 / -1; }
+#honours > * + .place { margin-top: clamp(64px, 8vw, 132px); }
 .place__big { grid-column: 1 / span 7; font-family: var(--sans); font-stretch: 75%; font-weight: 500; font-size: clamp(4.4rem, 17vw, 17rem); line-height: .82; letter-spacing: -.036em; white-space: nowrap; margin-left: -.03em; }
 .place__text { grid-column: 8 / -1; padding-bottom: .6em; }
 .place__of { font-size: var(--t-lede); line-height: 1.2; letter-spacing: -.018em; font-weight: 550; text-wrap: balance; }
 .place__more { margin: 12px 0 14px; color: var(--soft); max-width: 52ch; }
 .place__field { grid-column: 1 / -1; margin-top: clamp(24px, 3vw, 44px); }
 .place__field { --tall: clamp(230px, 30vw, 520px); }
-.place:nth-child(n+2) .place__field { --tall: clamp(120px, 13vw, 220px); }
+.place:not(:first-of-type) .place__field { --tall: clamp(120px, 13vw, 220px); }
 .place__field canvas { width: 100%; height: var(--tall); }
 .place__field figcaption { margin-top: 12px; color: var(--soft); }
 .honours { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px clamp(24px, 4vw, 72px); margin-top: clamp(72px, 9vw, 150px); }
@@ -258,7 +264,7 @@ html[data-motion="on"] .year__bars.is-waiting i::after { transform: scaleY(0); }
   .place__big { font-size: 25vw; }
   .place__text { padding: 18px 0 0; }
   .place .place__field { --tall: 300px; }
-  .place:nth-child(n+2) .place__field { --tall: 200px; }
+  .place:not(:first-of-type) .place__field { --tall: 200px; }
   .honours, .ledgers { grid-template-columns: 1fr; }
   .hub__sum { text-align: left; }
   .year__bars i:nth-child(-n+18) { display: none; }

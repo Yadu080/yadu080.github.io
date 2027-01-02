@@ -52,6 +52,23 @@ function fitName() {
 (async () => { while (document.documentElement.classList.contains("type-pending")) await new Promise((r) => setTimeout(r, 40)); fitName(); })();
 matchMedia("(max-width: 860px)").addEventListener("change", fitName);
 
+// The title length estimate can overflow with wide glyphs or fallback fonts.
+function fitProjectTitles() {
+  const titles = $$(".case__title, .panel__title");
+  for (const title of titles) title.style.removeProperty("font-size");
+  for (const title of titles) {
+    const style = getComputedStyle(title);
+    const inset = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    if (title.scrollWidth > title.clientWidth) {
+      const ratio = (title.clientWidth - inset) / (title.scrollWidth - inset);
+      title.style.fontSize = `${Math.floor(parseFloat(style.fontSize) * ratio)}px`;
+    }
+  }
+}
+fitProjectTitles();
+document.fonts.addEventListener("loadingdone", fitProjectTitles);
+addEventListener("resize", fitProjectTitles);
+
 /* ------------------------------------------------ reveals: only what is still below the fold,
    and only once this script is running, so nothing depends on it to be visible */
 $$("[data-rise]").forEach((h) => { const s = document.createElement("span"); s.className = "rise"; s.append(...h.childNodes); h.append(s); });

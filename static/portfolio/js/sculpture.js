@@ -70,7 +70,9 @@ void main(){
     vec4 k = uMask[i];
     if (k.z <= k.x) continue;
     vec2 q = max(k.xy - px, px - k.zw);
-    a *= mix(.06, 1., smoothstep(0., 34., max(q.x,q.y)));
+    // The name reserves slot zero. Keep even the edges of large points off its glyphs.
+    float d = max(q.x,q.y);
+    a *= i == 0 ? smoothstep(6., 34., d) : mix(.06, 1., smoothstep(0., 34., d));
   }
   gl_PointSize = max(1., uSize*uDpr*persp*(.86 + .34*key + .5*touch + .3*heat*uFocus));
   vColor = vec4(lit, a*uFade);
@@ -434,10 +436,10 @@ export class Sculpture {
     gl.uniform2f(u.uPointer, this.px.x, this.px.y);
     gl.uniform1fv(u.uHeat, this.heat);
     const m = new Float32Array(24);
-    let used = 0;
+    let used = 1;
     for (const el of this.masks) { // text the points must stay clear of
       const b = el.getBoundingClientRect();
-      if (used < 6 && b.width && b.bottom > 0 && b.top < innerHeight) m.set([b.left, b.top, b.right, b.bottom], used++ * 4);
+      if (used < 6 && b.width && b.bottom > 0 && b.top < innerHeight) m.set([b.left, b.top, b.right, b.bottom], el.hasAttribute("data-name") ? 0 : used++ * 4);
     }
     gl.uniform4fv(u.uMask, m);
     gl.drawArrays(gl.POINTS, 0, this.draw);

@@ -58,7 +58,11 @@ export function hub() {
       if (!row) continue; // only repositories chosen for the site are shown
       const meta = [r.language, r.stargazers_count && `${r.stargazers_count} star${r.stargazers_count > 1 ? "s" : ""}`, r.forks_count && `${r.forks_count} fork${r.forks_count > 1 ? "s" : ""}`].filter(Boolean).join(" · ");
       $(".repo__meta", row).textContent = meta;
-      $(".repo__about", row).textContent = r.description || "";
+      const about = $(".repo__about", row);
+      const description = r.description || "";
+      about.textContent = about.dataset.verifiedDataset
+        ? description.replace("MovieLens 25M", about.dataset.verifiedDataset)
+        : description;
       const t = $("time", row);
       if (t && r.pushed_at && t.dateTime.slice(0, 19) !== r.pushed_at.slice(0, 19)) { t.dateTime = r.pushed_at; t.textContent = day(r.pushed_at); changed++; }
       row.pushed = r.pushed_at;
